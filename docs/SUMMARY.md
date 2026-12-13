@@ -25,6 +25,7 @@
 - [Status line](user/statusline.md)
 - [Local server](user/serve.md)
 - [In Herdr](user/herdr.md)
+- [Write a wrapper](user/wrappers.md)
 - [Sources and config](user/config.md)
 - [Doctor, actions and version](user/doctor.md)
 

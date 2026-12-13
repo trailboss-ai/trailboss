@@ -39,7 +39,7 @@ Transcripts stay local: the index lives on your machine and is never sent anywhe
 | [trailboss](https://github.com/trailboss-ai/trailboss) | Issues, discussions, releases and this guide | |
 | [trailboss-herdr](https://github.com/trailboss-ai/trailboss-herdr) | The Herdr mod | MIT |
 | [trailboss-adapters](https://github.com/trailboss-ai/trailboss-adapters) | Reading each agent's transcripts; the Herdr and tmux hosts | MIT |
-| [trailboss-specification](https://github.com/trailboss-ai/trailboss-specification) | The `--json` output of every command, as JSON Schemas, and how it may change | MIT |
+| [trailboss-specification](https://github.com/trailboss-ai/trailboss-specification) | The `--json` output wrappers rely on, as JSON Schemas, and how it may change | MIT |
 
 The CLI itself is built from a private core and free to use; see [License](#license).
 
