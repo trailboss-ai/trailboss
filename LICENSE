@@ -1,10 +1,12 @@
 Trailboss License
 
-Copyright (c) 2026 Manas Talukdar. All rights reserved.
+Copyright (c) 2026 The Trailboss Authors. All rights reserved.
 
 These terms cover the `trailboss` program and its source code (the "Software").
 They don't cover the parts released under their own licenses: see "Open source
 parts" below.
+
+The "licensor" is the individual or entity offering these terms.
 
 1. Using the Software
 
@@ -23,17 +25,17 @@ parts" below.
    licensee's internal business operations only, and may charge for its own
    services but not for the Software.
 
-   Any other use needs the author's written agreement.
+   Any other use needs the licensor's written agreement.
 
 2. Pro features
 
-   Some features need a license file from the author ("Pro features"). Using them
+   Some features need a license file from the licensor ("Pro features"). Using them
    is subject to the terms supplied with that license file. Without one, the
    Software works without them.
 
 3. What you may not do
 
-   Unless the author agrees in writing, you may not:
+   Unless the licensor agrees in writing, you may not:
 
    a. copy or distribute the Software, or make it available to others, other than
       by pointing them to the official releases;
@@ -48,7 +50,7 @@ parts" below.
 4. Source code
 
    The source code of the Software is not licensed to you. If you have access to it,
-   you may read it, but not use, copy or distribute it, unless the author agrees
+   you may read it, but not use, copy or distribute it, unless the licensor agrees
    in writing.
 
 5. Open source parts
@@ -87,13 +89,13 @@ parts" below.
 
 10. Limitation of liability
 
-   IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+   IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
    WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
    CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 11. Changes
 
-   The author may change these terms at any time for future versions of the
+   The licensor may change these terms at any time for future versions of the
    Software. A new version may come with new terms; the terms that came with a
    version keep applying to that version.
 

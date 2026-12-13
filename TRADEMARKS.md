@@ -1,6 +1,6 @@
 # Trademarks
 
-"Trailboss" and the Trailboss logo are trademarks of Manas Talukdar. The code in the public repositories is MIT-licensed; that license covers the code, not the name or the logo.
+"Trailboss" and the Trailboss logo are trademarks of the Trailboss Authors. The code in the public repositories is MIT-licensed; that license covers the code, not the name or the logo.
 
 ## You can
 
