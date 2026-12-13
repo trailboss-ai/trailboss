@@ -55,6 +55,6 @@ Built from the Herdr mods agent-resume-plus, insights, session-history, usage-ba
 
 ## License
 
-- **The `trailboss` binary** is free to use under the [Trailboss License](https://github.com/trailboss-ai/trailboss/blob/main/LICENSE), which also ships with each release. Its source isn't public. Versions 0.1.0 to 0.3.0 were released under the MIT License, and stay so.
+- **The `trailboss` binary** is free to use under the [PolyForm Strict License 1.0.0](https://github.com/trailboss-ai/trailboss/blob/main/LICENSE.md) with [additional permissions](https://github.com/trailboss-ai/trailboss/blob/main/PERMISSIONS.md): in your company's own operations, for personal use, learning and evaluation, and by contractors working for you. It may not be distributed or modified, and its source isn't public. The terms and [notices](https://github.com/trailboss-ai/trailboss/blob/main/NOTICE.md) also ship with each release. Earlier versions keep the terms they came with: 0.1.0 to 0.3.0 the MIT License.
 - **The adapters, the specification and the Herdr mod** are MIT; see each repository.
 - **The name and logo** are trademarks; see [TRADEMARKS.md](https://github.com/trailboss-ai/trailboss/blob/main/TRADEMARKS.md).
