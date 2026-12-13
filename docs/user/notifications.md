@@ -3,7 +3,7 @@
 `trailboss events` compares the agents running now with the last look and reports what changed:
 
 - **needs you:** an agent is waiting for you, with the reason `live` shows;
-- **finished:** a turn ended (working → idle); very short turns are left out. `--json` also reports every finished turn, however short, as `turn_finished`;
+- **finished:** a turn of 30 seconds or more ended (working → idle). `--json` also reports every finished turn, however short, as `turn_finished`;
 - **ended:** the agent is gone;
 - **same folder:** two or more agents are *working* at once in the same git worktree (or folder, outside git), where they can overwrite each other's changes. Announced once when it starts, or when another agent joins. Idle agents sharing a folder are normal, so `live` only marks them (`shares_with`).
 - **clash:** two open tasks, or a task and a running agent, change the same lines in one repository ([Tasks](tasks.md)). Announced once per pair, and again when its files change.

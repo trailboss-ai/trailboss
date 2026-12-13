@@ -10,7 +10,7 @@ Each agent also gets, where known (null otherwise):
 - **Load:** `cpu_pct`, `rss_bytes` and `procs` across all its processes (the `cpu` and `mem` columns). An agent making no progress for a while is `stuck` only when it isn't busy either; a busy one (a long build, a test run) is `quiet_busy`.
 - **Background jobs** it left running (`background`, the `jobs` column): shells and processes it started that outlive its turn. Only listed; nothing is stopped.
 
-The table lists agents that need you first, sub-agents under the agent that started them. `trailboss live --pin <terminal|session>` keeps one at the top (`pinned`); `--unpin` with either its terminal or its session lets it go. A pin goes by itself once its agent is gone for good. The `--json` order doesn't change.
+The table lists agents that need you first, sub-agents under the agent that started them. `trailboss live --pin <terminal|session>` keeps one at the top (`pinned`); `--unpin` with either its terminal or its session lets it go. A pin goes by itself once its terminal is gone from a running host, or its session is deleted or hasn't run for 30 days. The `--json` order doesn't change.
 
 **Gemini CLI and Copilot CLI** agents show up too, with their session, status, turn and what they need. Copilot CLI doesn't report a running session's tokens, so `live` shows them as null with `tokens_note: "not until it ends"`, not 0. Copilot CLI support in `live` and `send` is new and largely untested: treat it as experimental.
 
