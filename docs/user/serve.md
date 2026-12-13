@@ -1,0 +1,7 @@
+# Local server
+
+`trailboss serve` runs a server on `127.0.0.1` (`--port`, default 7420) for frontends that would otherwise run the CLI and poll. `GET /live`, `/live/board`, `/sessions`, `/search?q=`, `/thread/<session>`, `/recap`, `/usage`, `/quota`, `/plans`, `/insights`, `/stats`, `/task`, `/queue`, `/doctor` and `/version` answer exactly what the command prints with `--json`, taking its flags as query options. These only answer reads: no actions, no typing, nothing started. It keeps the index current on its own (`--interval`), and the CLI keeps working beside it.
+
+`GET /events` streams what `trailboss events` reports, as server-sent events: each event as it's found, then the full `live` rows, once per interval however many clients follow. A client that reconnects with `Last-Event-ID` gets what it missed. While a client follows, the server does at each look what `trailboss watch` does (typing messages queued with `send --queue`, starting queued tasks and automatic reviewers, spend alerts, automatic checkpoints), each at most once, whichever of the server, `watch` or `events` looked; with no client following, it does none of that.
+
+Every request needs a token: the first start makes one, keeps it in `serve-token` next to the index, and prints it once as a URL (`http://127.0.0.1:7420/#token=…`); send it as `Authorization: Bearer <token>`. Requests from other web pages are refused. The protocol is in the [specification](https://github.com/trailboss-ai/trailboss-specification).
