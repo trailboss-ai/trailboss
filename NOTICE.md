@@ -1,6 +1,6 @@
 # Trailboss notices
 
-These statements are information, not license terms. Trailboss's license is in `LICENSE.md` and `PERMISSIONS.md`, and `LICENSED.md` for the licensed edition and license files.
+These statements are information, not license terms. Trailboss's license is in `LICENSE.md` and `PERMISSIONS.md`.
 
 - **Your data.** Trailboss runs on your machine and reads your coding agents' files there. It doesn't send your transcripts anywhere. It uses the network only as its documentation describes: plan quotas from each provider, with that provider's own sign-in, and price tables when you ask for them. No right is claimed in your data.
 - **Open-source parts.** The adapters (trailboss-adapters), the specification (trailboss-specification), the Herdr mod (trailboss-herdr) and the skills (trailboss-skills) are released under the MIT License in their own repositories.

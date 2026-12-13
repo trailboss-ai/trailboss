@@ -1,6 +1,6 @@
 Copyright The Trailboss Authors.
 
-Trailboss is made available under the PolyForm Strict License 1.0.0, below, with the additional permissions in `PERMISSIONS.md`. The licensed edition and license files are also covered by `LICENSED.md`.
+Trailboss is made available under the PolyForm Strict License 1.0.0, below, with the additional permissions in `PERMISSIONS.md`.
 
 # PolyForm Strict License 1.0.0
 
