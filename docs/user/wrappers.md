@@ -19,11 +19,11 @@ A wrapper puts Trailboss in another tool: a terminal-app plugin, a status bar, a
 
 ## Free and paid
 
-Some commands are in Trailboss's paid tiers: `until`, `queue`, `send --queue`, `task`, `branch`, `report` and `serve`. Each one's schema says so. On free they refuse, with a message saying so. With `tier` free, leave their controls out, or show them as coming with a paid tier, rather than offering buttons that refuse.
+Some commands are in Trailboss's paid tiers: `until`, `queue`, `send --queue`, `task`, `branch` and `report`. Each one's schema says so. On free they refuse, with a message saying so. With `tier` free, leave their controls out, or show them as coming with a paid tier, rather than offering buttons that refuse.
 
 ## With a running server
 
-When the user runs `trailboss serve` (a paid command), a wrapper can ask it instead of starting the CLI: each endpoint answers exactly what its command prints with `--json`, and `GET /events` streams changes instead of polling `trailboss events`. Read the token from the file the server names (`serve --json` prints `token_file`), send it as `Authorization: Bearer <token>`, and fall back to the CLI when no server answers. The protocol is in the specification's `serve/`.
+When the user runs `trailboss serve`, a wrapper can ask it instead of starting the CLI: each endpoint answers exactly what its command prints with `--json`, and `GET /events` streams changes instead of polling `trailboss events`. Read the token from the file the server names (`serve --json` prints `token_file`), send it as `Authorization: Bearer <token>`, and fall back to the CLI when no server answers. On free, the paid commands' endpoints (`/task`, `/queue`) answer `404` with the same message their commands print. The protocol is in the specification's `serve/`.
 
 ## Actions
 
