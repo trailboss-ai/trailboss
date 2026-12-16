@@ -2,6 +2,28 @@
 
 What changed in each Trailboss release, newest first. Each section is also that release's notes on GitHub.
 
+## 0.7.10 - 2026-12-15
+
+### Added
+
+- `resume` forgets sessions that can never come back, instead of listing them at every start: one whose folder was removed, one whose conversation was never saved, and any lost more than 14 days ago. Each is reported once as `forgotten`, with why; `--dry-run` says `would forget`. A folder on a drive that isn't mounted yet is kept for the 14 days. `resume --forget <where>` forgets one by hand, showing which without `--yes`.
+- `version --json` prints `token_file`, where `trailboss serve` keeps its token for the default index (or the one `--db` names), without starting a server, so a frontend can find a running server's token.
+- The serve protocol states the longest a followed `/events` connection goes without sending anything (15 seconds), so a frontend can tell a quiet server from a dropped connection.
+
+### Changed
+
+- The license is now the PolyForm Strict License 1.0.0 with additional permissions (`LICENSE.md`, `PERMISSIONS.md`): free for personal use, learning, teaching and evaluation, and for a company's internal business operations, including contractors working for it; no distributing or modifying it. `NOTICE.md` holds the notices. Releases already out keep the terms they came with.
+- The specification's `quota` and `stats` schemas allow the nulls those commands print, `usage`'s schema says what `key` holds for each `--by`, and `quota`'s documents `limit_in`, `limit_in_s` and `credits`. No output changes.
+
+### Removed
+
+- `trailboss task`, `team`, `until`, `queue`, `branch` and `report`, and `send --queue` and `start --role`, are no longer in this release: each says so and does nothing. `serve` answers `/task` and `/queue` with `404`. Tasks, teams and loops you made with an earlier release are left as they are.
+
+### Fixed
+
+- A session whose folder was removed while it ran could never be matched to that folder again.
+- After a reboot, `resume --auto` no longer leaves out terminals whose shell is still starting up: it waits for them, and any still not ready are listed as not resumed.
+
 ## 0.7.9 - 2026-11-21
 
 ### Added
