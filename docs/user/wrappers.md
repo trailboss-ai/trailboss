@@ -11,11 +11,12 @@ A wrapper puts Trailboss in another tool: a terminal-app plugin, a status bar, a
 
 ## Check the CLI at start
 
-`trailboss --json version` prints `{"version": "0.7.9", "api": 1, "tier": "free"}`:
+`trailboss --json version` prints `{"version": "0.7.9", "api": 1, "tier": "free", "token_file": "/home/you/.local/share/trailboss/serve-token"}`:
 
 - **`version`**: the release. Say which one your wrapper needs at least, and ask the user to update below it.
 - **`api`**: the output's version. A higher one than your wrapper was written for means your wrapper needs updating.
 - **`tier`**: `free` or a paid tier's name (older releases print it only on a paid tier: treat a missing one as free).
+- **`token_file`**: where `trailboss serve` keeps its token for the default index (or the one `--db` names), whether or not a server has run yet. Older releases leave it out.
 
 ## Free and paid
 
@@ -23,7 +24,7 @@ Some commands are in Trailboss's paid tiers: `until`, `queue`, `send --queue`, `
 
 ## With a running server
 
-When the user runs `trailboss serve`, a wrapper can ask it instead of starting the CLI: each endpoint answers exactly what its command prints with `--json`, and `GET /events` streams changes instead of polling `trailboss events`. Read the token from the file the server names (`serve --json` prints `token_file`), send it as `Authorization: Bearer <token>`, and fall back to the CLI when no server answers. On free, the paid commands' endpoints (`/task`, `/queue`) answer `404` with the same message their commands print. The protocol is in the specification's `serve/`.
+When the user runs `trailboss serve`, a wrapper can ask it instead of starting the CLI: each endpoint answers exactly what its command prints with `--json`, and `GET /events` streams changes instead of polling `trailboss events`. Read the token from `token_file`, which `version --json` prints without starting a server (as `serve --json` does once it's listening; pass the same `--db` the server was started with), send it as `Authorization: Bearer <token>`, and fall back to the CLI when no server answers. On free, the paid commands' endpoints (`/task`, `/queue`) answer `404` with the same message their commands print. The protocol is in the specification's `serve/`.
 
 ## Actions
 
