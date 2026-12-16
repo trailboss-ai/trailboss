@@ -18,9 +18,9 @@ A wrapper puts Trailboss in another tool: a terminal-app plugin, a status bar, a
 - **`tier`**: `free` or a paid tier's name (older releases print it only on a paid tier: treat a missing one as free).
 - **`token_file`**: where `trailboss serve` keeps its token for the default index (or the one `--db` names), whether or not a server has run yet. Older releases leave it out.
 
-## Free and paid
+## Commands not in every build
 
-Some commands are in Trailboss's paid tiers: `until`, `queue`, `send --queue`, `task`, `branch` and `report`. Each one's schema says so. On free they refuse, with a message saying so. With `tier` free, leave their controls out, or show them as coming with a paid tier, rather than offering buttons that refuse.
+`until`, `queue`, `send --queue`, `task`, `team`, `branch` and `report` aren't in this release: they refuse, saying so, and the server answers `/task` and `/queue` with 404. When `version --json`'s `tier` is `free`, leave their controls out rather than offering buttons that refuse.
 
 ## With a running server
 

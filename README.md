@@ -10,9 +10,7 @@ Trailboss works across Claude Code, Codex, opencode, pi, Gemini CLI and Copilot 
 
 - **Live fleet:** which agents are running where, grouped by folder, their status, which agent started which, and what needs you, with no hooks in any agent's settings.
 - **Notifications:** when an agent needs you or finishes a turn, and why it needs you, on the desktop or in Herdr.
-- **Send and keep going:** type a message into idle agents, queue one for an agent mid-turn, or keep a session going until a check like `cargo test` passes.
-- **Tasks:** start an agent on a brief in its own git worktree and branch, see what it did, and merge it when you accept it.
-- **Teams:** a lead agent and its members (implementers, reviewers, investigators) on one task, started within a plan you approve, with a dollar and hour cap.
+- **Send:** type a message into idle agents.
 - **Checkpoints:** save a session's folder as a git commit, by hand or after every turn, and put it back.
 - **Resume:** bring sessions back after a reboot or Herdr restart, in the same folder with the same flags.
 - **Session history and search:** full-text search across every agent's transcripts (optionally their thinking and tool output too), then resume any hit in place, or read it as a conversation.

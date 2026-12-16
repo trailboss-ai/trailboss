@@ -1,7 +1,6 @@
-# Send and queue
+# Send
 
 `trailboss send --to <terminal|all> <message>` types one message, then Enter, into agents' terminals (Herdr or tmux). Without `--yes` it only shows who would get it. It types only where the agent is idle or done and still in front; everyone else is skipped with the reason: working, stuck, waiting on its own dialog, no terminal to type into, or `your draft is in the input` (in Claude Code, Codex, Gemini CLI, pi and opencode, Trailboss never types over text you left in the input box).
 
 Shortly after typing it checks and says what came of it: `sent` (a turn started), `held` (the agent queued it for later; Trailboss never presses "send now" for you) or `no reaction`. `--no-wait` skips the check. The message itself is never logged or printed.
 
-`--queue` covers agents mid-turn (working, or waiting on you): instead of being skipped, each gets the message once that turn ends, only in the session it was queued for, one message per rest. Queued messages are kept next to the index, readable only by you, and survive a restart. They're typed only while `trailboss events`, `watch` or the Herdr block is running; `send --queue` and `trailboss queue` warn when none of them has looked in the last 5 minutes. `trailboss queue` lists what's waiting and the last ones typed, with what came of them; `trailboss queue rm <id>…` (or `--all`) takes them back. With `--wait`, `send` stays in the foreground and delivers them itself until each is typed or taken back (`--timeout`, 30 minutes by default); it exits 0 only when all of them went.

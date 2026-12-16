@@ -26,23 +26,12 @@ trailboss statusline               # one line for a status bar: who needs you, t
 
 # Talking to agents
 trailboss send --to t3 "rebase on main"   # who would get it; --yes types it (--to all, repeatable)
-trailboss send --to all --queue --yes "stop after this step"   # agents mid-turn get it when the turn ends
-trailboss queue                    # queued messages and the last ones typed; queue rm q4 (or --all)
-trailboss until t3 -- cargo test   # after each turn run the check; type the failure in until it passes
-trailboss until ls                 # loops running now; until pause|resume|stop <id|session|all>
 
-# Tasks: a brief, an agent, its own worktree
-trailboss task add "Fix the login redirect. Done when: ..." --agent codex   # the plan; --yes starts it
-trailboss task ls                  # each task: to do, working, needs you, ready, done
-trailboss task show 3              # what it did: last message, commits, files, checks; then:
-trailboss task accept 3 --yes      # fast-forward your branch to it (task rm 3 --yes: drop it)
-trailboss task review 3 --yes      # a second agent reviews it (task add --review: wait for one)
-trailboss task budget 3 15 --yes   # raise task 3's budget to $15 (task add --budget sets one)
-trailboss agents                   # the definitions task add --agent <name> starts; agents show NAME
+
+# Agents
+trailboss agents                   # the agent definitions you can start; agents show NAME
 trailboss start codex --task "Look into the flaky login test"   # one agent, no worktree; --yes starts it
-trailboss team start build --task "Add CSV export"   # a lead and its members within a plan; --yes starts the lead
-trailboss team status             # each team: members, states, cost against its cap; team stop N --yes
-trailboss sweep                    # what the agents and tasks you started are doing, then what's next
+trailboss sweep                    # what the agents you started are doing, then what's next
 
 # Checkpoints
 trailboss checkpoint save claude:<id>     # the session's folder as a git commit; list, diff N
