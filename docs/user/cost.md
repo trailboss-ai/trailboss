@@ -26,3 +26,5 @@
 ## Spend alerts
 
 Set `alerts.session_usd` (a session's cost), `alerts.folder_usd` (a folder's spend today) or `alerts.day_usd` (everything today) in the config. Crossing a session or folder limit marks the session's row in `live` (`alert`); every crossing, the day's included, sends one `spend_alert` event through `events` and `watch` (`watch --desktop` notifies), once per crossing. Crossings are kept beside the index.
+
+To hear before a limit is crossed, set `alerts.warn_at` to a share of it, e.g. `0.8`. Reaching that share sends one `spend_alert` with `level` `warn` (the crossing's is `limit`), and the row's `alert` says `warn` until the limit is crossed. Each limit warns once and is announced once more when crossed.
