@@ -4,6 +4,6 @@
 
 ## What Trailboss did
 
-`trailboss actions` lists what Trailboss itself did, newest first: each agent it started, message it typed, merge, removal, stop, restore, delete and resume, whether you ran the command or a trigger did, with the session, and how it went. What was typed is never kept. `--since` and `-n` narrow it, `--json` for scripts. `doctor` notices an edited or removed line and says which.
+`trailboss actions` lists what Trailboss itself did, newest first: each agent it started, message it typed, merge, removal, stop, restore, delete and resume, whether you ran the command or a trigger did, with the session, and how it went. What was typed is never kept. `--since` and `-n` narrow it, `--json` for scripts. `doctor` notices an edited or removed line and says which, and says when the newest actions or the whole record are gone.
 
 `trailboss version --json` gives `{version, api}`. `api` goes up only when a `--json` field is renamed or removed, so a frontend can check it works with the CLI it found.
