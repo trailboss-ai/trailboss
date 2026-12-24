@@ -15,3 +15,22 @@ Herdr and tuios notify about the agents in their own terminals, so `watch --desk
 Run one watcher at a time: they share what was last seen.
 
 Desktop notifications say only the kind of request ("Run a command", "Edit a file"), never the command or the path, unless you set `"notifications": {"details": true}` in the config.
+
+## Run your own command
+
+`trailboss watch --on <event>[,<event>…] -- <command> [args…]` runs your command once for each matching event, with the event's JSON on its standard input (one line, as `watch --json` prints it):
+
+```sh
+trailboss watch --on needs_you,finished -- ~/bin/push-to-phone
+trailboss watch --on ended -- tee -a agents.log
+```
+
+The events are `needs_you`, `finished`, `turn_finished`, `ended`, `same_folder`, `stuck` and `spend_alert`. `--on` gets those of every agent, whichever terminal app it runs in; `host_notifies` in the JSON says whether that app notifies too.
+
+- Your command runs with its arguments exactly as given, never through a shell. For pipes or `$VARIABLES`, put them in a script, or give `sh -c '…'`.
+- One run at a time: events seen together run one after another, and an event that comes while earlier ones are still being handled is skipped, which `watch` says. A run is stopped after 30 seconds, with whatever it started.
+- What your command prints goes to `watch`'s error output, so `watch --json` still prints only events.
+- `trailboss actions` lists each run and each skipped event: the kind of event, the agent and session, and how it went. Never the event's text, your command or what it printed.
+- Trailboss starts nothing besides your command and types nothing into an agent. It runs only while `watch` does; a run under way when you stop `watch` finishes on its own.
+
+The JSON can hold what an agent asks to run or edit, whatever `notifications.details` says: mind where your command sends it.
