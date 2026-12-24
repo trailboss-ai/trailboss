@@ -26,6 +26,7 @@ trailboss statusline               # one line for a status bar: who needs you, t
 
 # Talking to agents
 trailboss send --to t3 "rebase on main"   # who would get it; --yes types it (--to all, repeatable)
+trailboss send --to 'agent:codex folder:api' "rebase on main"   # by agent, folder, needs:you or a saved group
 
 
 # Agents
