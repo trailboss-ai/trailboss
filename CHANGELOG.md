@@ -2,6 +2,30 @@
 
 What changed in each Trailboss release, newest first. Each section is also that release's notes on GitHub.
 
+## 0.7.11 - 2026-12-23
+
+### Added
+
+- `send --to` chooses agents by kind, need, folder or group: `agent:codex`, `needs:you`, `folder:api` (a folder from `trailboss folders`, subfolders included) and `group:<name>` (a list of selectors you name in the config's `groups`), as well as a terminal or `all`. Several in one `--to` (`'agent:codex folder:api'`) must all match. A folder or group that doesn't exist is an error, and nothing is typed.
+- Spend alerts can warn before a limit: set `alerts.warn_at` (for example `0.8`) and each session, folder or day limit sends one `spend_alert` with `level` `warn` at that share of it, before the one with `level` `limit` at the limit. `live` rows show the warning in `alert`.
+- An agent definition's `permission` (`read-only`, `ask`, `auto`) now works for Codex, Gemini CLI and Copilot CLI too, and `read-only` for opencode and pi. A mode an agent can't express is refused when the definition is loaded.
+- `doctor` says when the newest entries in the actions record, or the whole record, are gone, not only when a line inside it was edited or removed.
+
+### Changed
+
+- A definition with `permission` is refused when its `args` have a flag that would override it, such as Claude Code's `--dangerously-skip-permissions`. Remove the flag or the `permission` field, then run `trailboss agents check`.
+- `quota` and `statusline` share Claude's latest figures, so together they ask Claude's usage endpoint less often. The status line shows the same 5-hour figure as `quota`.
+
+### Fixed
+
+- When Claude's usage endpoint refuses a request (rate limited) or can't be reached, `quota` shows its recent figures, with their age and the error in `note`, instead of only the error, and the status line keeps its 5-hour figure.
+- `live` finds sessions of older Gemini CLI versions, with their status, turn and what they need from you.
+- opencode sessions kept in its older database format get their turns and why they're waiting on you, and a working opencode agent's `status_since` is when its turn started.
+- Gemini CLI and opencode agents that hit the same error, or make the same call with the same answer, again and again now need you, as other agents already did.
+- A retry time given as a date and time ("try again at Oct 3rd, 2026 3:04 PM") is read, and a Claude Code API error reporting a 429 counts as a rate limit.
+- Spend alerts no longer keep a session's crossing after the session is gone without `trailboss delete`.
+- The serve protocol says which mistakes answer `400` and which `500`, as the server does.
+
 ## 0.7.10 - 2026-12-15
 
 ### Added
