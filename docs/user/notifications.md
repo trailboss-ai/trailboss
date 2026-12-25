@@ -25,7 +25,7 @@ trailboss watch --on needs_you,finished -- ~/bin/push-to-phone
 trailboss watch --on ended -- tee -a agents.log
 ```
 
-The events are `needs_you`, `finished`, `turn_finished`, `ended`, `same_folder`, `stuck` and `spend_alert`. `--on` gets those of every agent, whichever terminal app it runs in; `host_notifies` in the JSON says whether that app notifies too.
+The events are `needs_you`, `finished`, `turn_finished`, `ended`, `same_folder`, `stuck` and `spend_alert`. `--on` gets those of every agent, whichever terminal app it runs in; `host_notifies` in the JSON says whether that app notifies too. An `ended` event also carries the agent's session, its folder and `last_status`, what it was doing when last seen.
 
 - Your command runs with its arguments exactly as given, never through a shell. For pipes or `$VARIABLES`, put them in a script, or give `sh -c '…'`.
 - One run at a time: events seen together run one after another, and an event that comes while earlier ones are still being handled is skipped, which `watch` says. A run is stopped after 30 seconds, with whatever it started.
