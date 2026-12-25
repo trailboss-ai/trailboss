@@ -14,6 +14,7 @@
 - [Sweep](user/sweep.md)
 - [Agent definitions](user/definitions.md)
 - [Checkpoints](user/checkpoints.md)
+- [Memory](user/memory.md)
 - [Which agent changed what](user/changes.md)
 - [Cost, plans and spend alerts](user/cost.md)
 - [Quotas](user/quotas.md)
