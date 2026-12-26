@@ -32,4 +32,23 @@ Memory covers sessions in those folders and the folders below them. Then:
 
 `recall` works whether memory is on or off: it reads the sessions Trailboss already indexes, keeps to the repository (or folder) the agent is in, and never stores anything. The other four say how to turn memory on when it's off.
 
-Notes are yours: an agent can't share them with a team, and only you can vouch for a finding or overturn it. Every `brief` and `read` an agent makes is recorded with its session.
+Notes are yours: an agent can't share them with a team, and only you can vouch for a finding or overturn it. Every `brief` and `read` an agent makes is recorded with its session, and every note with the session that kept it.
+
+## Read and judge what's kept
+
+The same reads, from your terminal:
+
+- **`trailboss memory brief TASK`**: what memory holds that bears on a task, as an agent's briefing shows it.
+- **`trailboss memory read HANDLE`**: one entry in full.
+- **`trailboss memory replay AGENT:ID`**: what was recorded in a session, in order, with the notes its agent kept and how it ended. This is where an agent's new findings are, waiting for you.
+
+A finding starts `noted`: kept, but nobody has confirmed it. Briefings rank it below confirmed ones. Your judgments change that:
+
+| Command | What it does |
+|---|---|
+| `trailboss memory vouch HANDLE` | Confirms it: it becomes `vouched`, and briefings rely on it. |
+| `trailboss memory overturn HANDLE --why TEXT` | Marks it wrong: it becomes `overturned`, and briefings stop relying on it. It stays readable, with your reason. |
+| `trailboss memory promote HANDLE` | Makes it a standing order: every briefing opens with it. |
+| `trailboss memory demote HANDLE --why TEXT` | Takes it out of the standing orders. |
+
+Each shows the finding and records nothing until you add `--yes`. `--why` keeps your reason with the judgment (overturning and demoting need one). A judgment is recorded as yours, never an agent's: agents can't judge findings.
