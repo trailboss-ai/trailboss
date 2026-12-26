@@ -2,6 +2,27 @@
 
 What changed in each Trailboss release, newest first. Each section is also that release's notes on GitHub.
 
+## 0.7.12 - 2026-12-25
+
+### Added
+
+- Memory: turn it on for a folder (`"memory": {"folders": [...]}`) and Trailboss keeps the facts of each finished turn there (commands and their results, files changed, commits; never what was said) and how each session ended. `trailboss mcp` is an MCP server for your agents, giving them `brief`, `read`, `note` and `replay` over memory, and `recall` of what was said in past sessions in the same repository (that one works with memory off too). `trailboss memory brief`, `read` and `replay` show you what's kept, and `memory vouch`, `overturn`, `promote` and `demote` let you judge a finding; each shows it first and records nothing without `--yes`. See the Memory page of the guide.
+- `watch --on <event>[,<event>...] -- <command> [args...]` runs your own command once per matching event, with the event's JSON on its stdin: never through a shell, one run at a time (an event arriving while one still runs is skipped, and said so), each stopped after 30 seconds. Each run and skip is a line in `trailboss actions`.
+- `doctor` names each repository agents worked in lately that gives them no way to check their own work (a test or build command, a `verify` skill, or a check in the config), as `verify:<folder>`, with the fix; the `start` plan says the same. The config takes `"checks": {"<folder>": "<command>"}` for a folder's own check.
+- `doctor` says which risky agent settings are new since its last run (a new allow-everything rule, a permission check newly skipped, an MCP server newly unpinned) and which went away, as `settings-changes`.
+- `events` and `watch --json`: an `ended` event carries the agent's `session`, `cwd` and `last_status`, and every event says in `host_notifies` whether the terminal app the agent runs in (Herdr, tuios) notifies about its own agents.
+- `send` doesn't type into a tmux pane you typed in within the last few seconds, even when nothing shows in the agent's input box yet: it skips it, saying `you were just typing there`.
+
+### Fixed
+
+- `sessions` is fast with many sessions: with tens of thousands it took many seconds, now well under one.
+- `checkpoint save` (and automatic checkpoints) could miss an edit to a tracked file that kept its size right after a `git add` or commit, so restoring that checkpoint brought back the old content.
+- tmux: terminals are found under a non-UTF-8 locale (`LC_ALL=C`, cron, some ssh logins), and names with non-ASCII characters show correctly.
+- `watch --desktop` no longer notifies twice about agents in tuios terminals, which tuios notifies about itself; `--all` includes them.
+- tuios: a named server is found with `TUIOS_SERVER` set to its name, and tuios is found when `XDG_RUNTIME_DIR` isn't set. On macOS a tuios socket owned by someone else is refused.
+- pi's `/fork`, `/clone` and `--fork` sessions are sessions of their own: `sessions` lists them, their own usage and cost is theirs, and deleting the original keeps them. The index is rebuilt once on upgrade.
+- An agent started with `trailboss start` keeps its label when `resume` brings it back in its tmux pane after a reboot with tmux-resurrect.
+
 ## 0.7.11 - 2026-12-23
 
 ### Added
