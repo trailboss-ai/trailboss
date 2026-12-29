@@ -44,11 +44,11 @@ The same reads, from your terminal:
 - **`trailboss memory read HANDLE`**: one entry in full.
 - **`trailboss memory replay AGENT:ID`**: what was recorded in a session, in order, what was said included, with the notes its agent kept and how it ended. This is where an agent's new findings are, waiting for you.
 
-A finding starts `noted`: kept, but nobody has confirmed it. Briefings rank it below confirmed ones. Your judgments change that:
+A finding starts `noted`: kept, but nobody has confirmed it. Briefings rank it below confirmed ones. When another session changes a file a finding is about, the finding becomes `needs review`: briefings and `check` still show it, below the others, and reading it shows the turn that changed the file. Changes a session makes don't mark the findings that same session noted. Your judgments change that:
 
 | Command | What it does |
 |---|---|
-| `trailboss memory vouch HANDLE` | Confirms it: it becomes `vouched`, and briefings rely on it. |
+| `trailboss memory vouch HANDLE` | Confirms it: it becomes `vouched`, and briefings rely on it. Vouching for one that needs review clears that, until the file changes again. |
 | `trailboss memory overturn HANDLE --why TEXT` | Marks it wrong: it becomes `overturned`, and briefings stop relying on it. It stays readable, with your reason. |
 | `trailboss memory promote HANDLE` | Makes it a standing order: every briefing opens with it. |
 | `trailboss memory demote HANDLE --why TEXT` | Takes it out of the standing orders. |
