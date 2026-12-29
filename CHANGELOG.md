@@ -2,6 +2,21 @@
 
 What changed in each Trailboss release, newest first. Each section is also that release's notes on GitHub.
 
+## 0.7.14 - 2026-12-29
+
+### Added
+
+- `trailboss mcp`: a `check` tool. Given the files a change touches, it lists what memory holds about them (decisions, approaches already ruled out, warnings), standing orders first, so an agent checks its change before finishing it.
+- Memory marks findings that may be out of date: when a session changes a file, findings about that file noted in other sessions become `needs review`. Briefings and `check` still show them, below the others, and reading one shows the turn that changed the file. `trailboss memory vouch` clears it, until the file changes again. A session's own changes don't mark the findings it noted itself.
+
+### Changed
+
+- Memory: a finding about a file is tied to that file in its own repository, so the same path in two repositories is no longer one file.
+
+### Upgrading
+
+- Findings noted before 0.7.14 no longer match their files: briefings and `check` no longer put them first for the files an agent names. They still match by their words.
+
 ## 0.7.13 - 2026-12-27
 
 ### Added
