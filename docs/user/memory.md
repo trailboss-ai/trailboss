@@ -44,6 +44,8 @@ The same reads, from your terminal:
 - **`trailboss memory read HANDLE`**: one entry in full.
 - **`trailboss memory replay AGENT:ID`**: what was recorded in a session, in order, what was said included, with the notes its agent kept and how it ended. This is where an agent's new findings are, waiting for you.
 
+Memory says where each finding was learned from: your words, Trailboss's own record of a turn, an agent's account, a tool's output, or outside content such as a web page or a file (an agent says so when it notes what it read, and can never say you said something). A finding learned only from a tool's output or outside content is shown to agents as data to weigh, never as instructions, and a finding whose text reads like orders to an agent is marked too.
+
 A finding starts `noted`: kept, but nobody has confirmed it. Briefings rank it below confirmed ones. When another session changes a file a finding is about, the finding becomes `needs review`: briefings and `check` still show it, below the others, and reading it shows the turn that changed the file. Changes a session makes don't mark the findings that same session noted. Your judgments change that:
 
 | Command | What it does |
